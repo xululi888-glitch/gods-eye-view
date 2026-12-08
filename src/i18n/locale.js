@@ -8,7 +8,7 @@ export { LOCALES };
 export const LOCALE_STORAGE_KEY = 'gev:locale:v1';
 
 /** Source language and fallback. */
-export const DEFAULT_LOCALE = 'en';
+export const DEFAULT_LOCALE = 'zh-CN';
 
 /** Each locale named in its own language, for the selector. */
 export const LOCALE_NAMES = Object.freeze({
@@ -112,10 +112,6 @@ export function resolveLocale({
   if (fromQuery) return fromQuery;
   const stored = readStoredLocale(storage);
   if (stored) return stored;
-  for (const candidate of Array.isArray(languages) ? languages : []) {
-    const normalized = normalizeLocale(candidate);
-    if (normalized) return normalized;
-  }
   return DEFAULT_LOCALE;
 }
 
