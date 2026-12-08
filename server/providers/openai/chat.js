@@ -95,7 +95,7 @@ export function createOpenAiChatHandler({
   // for voice.
   overpassConfigured = () => resolveOverpassUpstreams().length > 0,
   resolveApiKey = () => process.env.OPENAI_API_KEY,
-  resolveChatModel = () => process.env.OPENAI_CHAT_MODEL || 'gpt-4.1-mini',
+  resolveChatModel = () => process.env.OPENAI_CHAT_MODEL || 'glm-4.7-flash',
   resolveProviderRateLimit = () => process.env.GEV_RATELIMIT_OPENAI_PER_MIN,
   environment = process.env,
   ...options
@@ -132,7 +132,7 @@ export function createOpenAiChatHandler({
         return null;
       const overpass = overpassConfigured();
       return {
-        endpoint: 'https://api.openai.com/v1/chat/completions',
+        endpoint: `${(process.env.OPENAI_BASE_URL || 'https://ai.xululi888.ccwu.cc/v1').replace(/\/$/, '')}/chat/completions`,
         headers: (key) => ({ Authorization: `Bearer ${key}` }),
         body: {
           model,
