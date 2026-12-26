@@ -511,14 +511,14 @@ export class IntelHUD {
    * @returns {string} Timestamp in `YYYY-MM-DD HH:MM:SSZ` format.
    */
   _formatUTC() {
-    const now = new Date(hudTime());
+    const now = new Date(hudTime() + 8 * 3600 * 1000); // Asia/Shanghai
     const y = now.getUTCFullYear();
     const mo = String(now.getUTCMonth() + 1).padStart(2, '0');
     const d = String(now.getUTCDate()).padStart(2, '0');
     const h = String(now.getUTCHours()).padStart(2, '0');
     const mi = String(now.getUTCMinutes()).padStart(2, '0');
     const s = String(now.getUTCSeconds()).padStart(2, '0');
-    return `${y}-${mo}-${d} ${h}:${mi}:${s}Z`;
+    return `${y}-${mo}-${d} ${h}:${mi}:${s} 北京时间`;
   }
 
   /**
